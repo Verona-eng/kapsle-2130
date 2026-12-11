@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Časová kapsle 2026 → 2130 | Staň se jedním ze 100 předchůdců</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/…500;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #c9933b;
+            --primary-dark: #a17025;
+            --bg-dark: #0d1117;
+            --bg-card: #161b22;
+            --bg-lighter: #21262d;
+            --text-light: #f0f6fc;
+            --text-muted: #8b949e;
+            --accent: #e5a93c;
+            --border: #30363d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(180deg, rgba(13,17,23,0.95) 0%, rgba(13,17,23,0.8) 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 2px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo span {
+            color: #fff;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary);
+            color: var(--bg-dark);
+            box-shadow: 0 0 15px rgba(201, 147, 59, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding: 4rem 2rem 5rem;
+            background: radial-gradient(circle at top right, rgba(201, 147, 59, 0.1), transparent 50%),
+                        linear-gradient(180deg, var(--bg-dark) 0%, #080b0f 100%);
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(201, 147, 59, 0.15);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        h1 span {
+            background: linear-gradient(90deg, #fff, var(--primary), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            color: var(--text-muted);
+            max-width: 750px;
+            margin: 0 auto 2.5rem;
+        }
+
+        /* Hero Image */
+        .hero-image-box {
+            max-width: 1000px;
+            margin: 0 auto 3rem;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(201, 147, 59, 0.15);
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .hero-image-box img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Countdown & Capacity Cards */
+        .status-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 900px;
+            margin: -2rem auto 4rem;
+            position: relative;
+            z-index: 10;
+            padding: 0 1rem;
+        }
+
+        .status-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        .status-card.highlight {
+            border-color: var(--primary);
+            background: linear-gradient(145deg, var(--bg-card), rgba(201, 147, 59, 0.05));
+        }
+
+        .status-card h3 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .time-box {
+            background: var(--bg-lighter);
+            padding: 0.5rem 0.8rem;
+            border-radius: 8px;
+            min-width: 65px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .time-box label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .spots-count {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #fff;
+            margin: 0.2rem 0;
+        }
+
+        .spots-count span {
+            color: var(--primary);
+        }
+
+        .progress-bar {
+            background: var(--bg-lighter);
+            height: 8px;
+            border-radius: 4px;
+            margin-top: 0.75rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+            height: 100%;
+            width: 27%; /* 27 přihlášených zástupně */
+            border-radius: 4px;
+        }
+
+        /* Content Sections */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--primary);
+            margin: 0.8rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* About grid */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        .about-text p {
+            margin-bottom: 1.2rem;
+            color: #d1d5db;
+            font-size: 1.1rem;
+        }
+
+        .about-text strong {
+            color: var(--primary);
+        }
+
+        .quote-box {
+            background: var(--bg-card);
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: 0 12px 12px 0;
+            font-style: italic;
+            color: #e5e7eb;
+            margin-top: 1.5rem;
+        }
+
+        /* Steps Section */
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .step-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.2rem;
+            position: relative;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(201, 147, 59, 0.5);
+        }
+
+        .step-num {
+            position: absolute;
+            top: -20px;
+            left: 25px;
+            background: var(--primary);
+            color: var(--bg-dark);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(201, 147, 59, 0.3);
+        }
+
+        .step-card h3 {
+            font-size: 1.25rem;
+            margin: 1rem 0 0.75rem;
+            color: #fff;
+        }
+
+        .step-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .step-highlight {
+            background: rgba(201, 147, 59, 0.08);
+            border: 1px dashed var(--primary);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--primary);
+        }
+
+        /* Tech Preservation Grid */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tech-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .tech-icon {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-top: 0.2rem;
+        }
+
+        .tech-info h4 {
+            font-size: 1.1rem;
+            color: #fff;
+            margin-bottom: 0.4rem;
+        }
+
+        .tech-info p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* GDPR Box */
+        .gdpr-box {
+            background: rgba(22, 27, 34, 0.8);
+            border: 1px solid rgba(201, 147, 59, 0.3);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-top: 3rem;
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+
+        @media (max-width: 768px) {
+            .gdpr-box {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        .gdpr-icon {
+            font-size: 2.2rem;
+            color: var(--primary);
+        }
+
+        .gdpr-content h4 {
+            color: #fff;
+            margin-bottom: 0.5rem;
+            font-size: 1.15rem;
+        }
+
+        .gdpr-content p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .gdpr-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.8rem;
+            font-size: 0.85rem;
+            color: #d1d5db;
+        }
+
+        .gdpr-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .gdpr-item i {
+            color: #10b981;
+        }
+
+        /* CTA / Contact Section */
+        .cta-section {
+            background: linear-gradient(180deg, rgba(22, 27, 34, 0.6) 0%, rgba(13, 17, 23, 1) 100%);
+            border-top: 1px solid var(--border);
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .cta-container {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .email-card {
+            background: #1c2128;
+            border: 2px solid var(--primary);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 15px 35px rgba(201, 147, 59, 0.1);
+            position: relative;
+        }
+
+        .email-display {
+            font-size: clamp(1.4rem, 4vw, 2.2rem);
+            font-weight: 700;
+            color: #fff;
+            margin: 1rem 0;
+            letter-spacing: 0.5px;
+            user-select: all;
+            word-break: break-all;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--bg-dark);
+            box-shadow: 0 5px 20px rgba(201, 147, 59, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #e5a93c;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(201, 147, 59, 0.5);
+        }
+
+        .btn-secondary {
+            background: var(--bg-lighter);
+            color: #fff;
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.05);
+            transform: translateY(-2px);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #10b981;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        footer {
+            background: #090c10;
+            border-top: 1px solid var(--border);
+            padding: 3rem 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* Responsive styling */
+        @media (max-width: 600px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .time-box {
+                min-width: 55px;
+                padding: 0.4rem;
+            }
+            .time-box span {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-hourglass-half"></i>
+                <span>KAPSLE 2026 → 2130</span>
+            </a>
+            <a href="#zapojit-se" class="nav-btn">Chci se zapojit</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="badge">
+                <i class="fa-solid fa-feather-pointed"></i> Nezávislý projekt paměti
+            </div>
+            <h1>Bude ti za 100 let někdo věřit,<br><span>že jsi vůbec žil?</span></h1>
+            <p>Většina dějin patří králům, politikům a učebnicím. O tom, jak žili obyčejní lidé roku 2026 – čemu se smáli, co řešili a jak vypadali v běžný den – se často dochová jen zlomek. Staň se jedním ze 100 dobrovolných předchůdců.</p>
+            
+            <div class="hero-image-box">
+                <img src="7ecabd274cef.jpg" alt="Časová kapsle 2026-2130, archivní M-DISC a fotografie">
+            </div>
+        </div>
+    </section>
+
+    <!-- Status / Odpočet & Místa -->
+    <div class="status-container">
+        <div class="status-card">
+            <h3>Odpočet do otevření (rok 2130)</h3>
+            <div class="countdown" id="countdown">
+                <div class="time-box">
+                    <span id="years">103</span>
+                    <label>Let</label>
+                </div>
+                <div class="time-box">
+                    <span id="days">--</span>
+                    <label>Dní</label>
+                </div>
+                <div class="time-box">
+                    <span id="hours">--</span>
+                    <label>Hod</label>
+                </div>
+                <div class="time-box">
+                    <span id="mins">--</span>
+                    <label>Min</label>
+                </div>
+            </div>
+        </div>
+        <div class="status-card highlight">
+            <h3>Volná místa v kronice</h3>
+            <div class="spots-count"><span id="spots-left">73</span> / 100</div>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">27 dobrovolníků již zapsáno</p>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- O co jde -->
+    <section class="section">
+        <div class="about-grid">
+            <div class="about-text">
+                <h2 class="section-title" style="text-align: left; margin-bottom: 2rem;">O co se jedná?</h2>
+                <p><strong>Časová kapsle 2026 → 2130</strong> je nezávislá, dlouhodobá digitální kronika, která má za cíl uchovat autentický otisk naší doby. Žádné učebnicové fráze ani vyumělkované PR celebrit – ale skutečné tváře, příběhy a humor z roku 2026.</p>
+                <p>Projekt se skládá ze dvou oddělených částí:</p>
+                <p><i class="fa-solid fa-users" style="color: var(--primary); margin-right: 0.5rem;"></i> <strong>Kronika 100 dobrovolných předchůdců:</strong> Sto medailonků reálných lidí, jejich životy, rodiny, práce, radosti i absurdity všedního dne.</p>
+                <p><i class="fa-solid fa-camera-retro" style="color: var(--primary); margin-right: 0.5rem;"></i> <strong>Obraz dnešního světa:</strong> Jak vypadá běžný den, co kolik stojí, jaké jsou ceny, doprava, jak se bavíme a co nás trápí.</p>
+                <div class="quote-box">
+                    „Až v roce 2130 někdo otevře tento archiv, nebude číst o velkých událostech, ale podívá se do očí lidem, kteří tu skutečně žili, chodili do práce a smáli se u piva.“
+                </div>
+            </div>
+            <div class="about-tech">
+                <h3 style="font-size: 1.4rem; margin-bottom: 1.5rem; color: #fff;">
+                    <i class="fa-solid fa-shield-halved" style="color: var(--primary);"></i> Jak data přežijí 100 let?
+                </h3>
+                <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.95rem;">Flashka v šuplíku se rozbije, cloud zanikne. Stavíme na neprůstřelné vícevrstvé pojistce:</p>
+                
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <i class="fa-solid fa-compact-disc tech-icon"></i>
+                        <div class="tech-info">
+                            <h4>Archivní M-DISC</h4>
+                            <p>Uložení na speciální optické disky s kamennou záznamovou vrstvou, testovanou na staletí.</p>
+                        </div>
+                    </div>
+                    <div class="tech-card">
+                        <i class="fa-solid fa-file-code tech-icon"></i>
+                        <div class="tech-info">
+                            <h4>Otevřené formáty</h4>
+                            <p>Pouze nešifrovaný prostý text (UTF-8) a standardní nekomprimované snímky (JPEG), čitelné na čemkoli.</p>
+                        </div>
+                    </div>
+                    <div class="tech-card">
+                        <i class="fa-solid fa-book-open tech-icon"></i>
+                        <div class="tech-info">
+                            <h4>Fyzický papírový klíč</h4>
+                            <p>Tištěný průvodce na archivním papíře, který popíše strukturu dat, i kdyby v budoucnu selhala elektronika.</p>
+                        </div>
+                    </div>
+                    <div class="tech-card">
+                        <i class="fa-solid fa-users-viewfinder tech-icon"></i>
+                        <div class="tech-info">
+                            <h4>Více strážců</h4>
+                            <p>Sady nezávisle rozmístěné u soukromých i komunitních strážců archivu s datem otevření v roce 2130.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jak to funguje -->
+    <section class="section" id="jak-to-funguje" style="background: rgba(22, 27, 34, 0.4); border-radius: 24px; padding: 4rem 2rem;">
+        <h2 class="section-title">Jak se stát předchůdcem?</h2>
+        <div class="steps-container">
+            <div class="step-card">
+                <div class="step-num">1</div>
+                <h3>Napiš nám na e-mail</h3>
+                <p>Stačí poslat krátkou zprávu na <strong>Kapsle2130@seznam.cz</strong>, že máš zájem o místo v kronice. Nemusíš psát nic složitého.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">2</div>
+                <h3>Získáš „Desatero z minulosti“</h3>
+                <p>Obratem ti do e-mailu zašleme přehledný dotazník s 10 otázkami (tvůj život, rodina, přátelé, práce, každodennost i vzkaz).</p>
+                <div class="step-highlight">
+                    <i class="fa-solid fa-circle-info"></i> Desatero ti dá jasnou osnovu, nemusíš nic složitě vymýšlet.
+                </div>
+            </div>
+            <div class="step-card">
+                <div class="step-num">3</div>
+                <h3>Vyplň, přilož fotky a pošli zpět</h3>
+                <p>Odpověz upřímně (s humorem či vážně), vyber 1 až 3 autentické fotky z tvého dnešního života a pošli vše zpět e-mailem.</p>
+                <div class="step-highlight" style="border-color: #ef4444; color: #f87171; background: rgba(239,68,68,0.05);">
+                    <i class="fa-solid fa-triangle-exclamation"></i> <strong>Pozor:</strong> Bez vyplnění Desatera a přiložení fotografií nelze medailonek zařadit!
+                </div>
+            </div>
+        </div>
+
+        <!-- GDPR a ošetření soukromí -->
+        <div class="gdpr-box">
+            <div class="gdpr-icon">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+            <div class="gdpr-content">
+                <h4>Ochrana soukromí a souhlas se zveřejněním</h4>
+                <p>Jsme si vědomi citlivosti osobních dat. Projekt ctí principy ochrany soukromí a lidské důstojnosti:</p>
+                <div class="gdpr-list">
+                    <div class="gdpr-item"><i class="fa-solid fa-circle-check"></i> Plná dobrovolnost účastníků</div>
+                    <div class="gdpr-item"><i class="fa-solid fa-circle-check"></i> Možnost přezdívky / iniciál</div>
+                    <div class="gdpr-item"><i class="fa-solid fa-circle-check"></i> Zákaz citlivých dat třetích osob</div>
+                    <div class="gdpr-item"><i class="fa-solid fa-circle-check"></i> Žádné komerční zneužití</div>
+                    <div class="gdpr-item"><i class="fa-solid fa-circle-check"></i> Určeno výhradně pro rok 2130</div>
+                    <div class="gdpr-item"><i class="fa-solid fa-circle-check"></i> Možnost odvolání před uzavřením</div>
+                </div>
+                <p style="margin-top: 0.8rem; font-size: 0.85rem; color: var(--text-muted);">
+                    Součástí Desatera je stručný, jasný souhlas s uchováním a budoucím otevřením v roce 2130, který stvrdíš při odeslání.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA / Zapojit se -->
+    <section class="section cta-section" id="zapojit-se">
+        <div class="cta-container">
+            <h2 class="section-title">Chceš vzkázat něco budoucnosti?</h2>
+            <p style="font-size: 1.15rem; color: #d1d5db; max-width: 600px; margin: 0 auto 1.5rem;">
+                Počet míst je striktně omezen na <strong>100 lidí</strong>. Jakmile se zaplní, kapsle se pro příspěvky uzavře.
+            </p>
+
+            <div class="email-card">
+                <p style="text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; color: var(--primary); font-weight: 700;">
+                    Napiš nám a vyžádej si Desatero z minulosti:
+                </p>
+                <div class="email-display" id="email-text">Kapsle2130@seznam.cz</div>
+                
+                <div class="cta-buttons">
+                    <a href="mailto:Kapsle2130@seznam.cz?subject=Chci%20se%20zapojit%20do%20časové%20kapsle%202026%E2%86%922130" class="btn btn-primary">
+                        <i class="fa-solid fa-envelope"></i> Poslat e-mail
+                    </a>
+                    <button onclick="copyEmail()" class="btn btn-secondary">
+                        <i class="fa-solid fa-copy"></i> Kopírovat adresu
+                    </button>
+                </div>
+            </div>
+
+            <p style="font-size: 0.9rem; color: var(--text-muted);">
+                <i class="fa-solid fa-circle-info"></i> Na tento e-mail obdržíš instrukce a dotazník. Ten je pak nutné kompletně vyplnit a zaslat zpět spolu s fotografiemi.
+            </p>
+        </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-check-circle"></i> E-mailová adresa byla zkopírována!
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="max-width: 1200px; margin: 0 auto;">
+            <p><strong>Časová kapsle 2026 → 2130</strong> &copy; Nezávislý projekt paměti.</p>
+            <p style="font-size: 0.8rem;">Určeno pro budoucí generace. Kontakt: <a href="mailto:Kapsle2130@seznam.cz">Kapsle2130@seznam.cz</a></p>
+        </div>
+    </footer>
+
+    <!-- JavaScript pro Odpočet a Kopírování -->
+    <script>
+        // Odpočet do roku 2130
+        function updateCountdown() {
+            const targetDate = new Date("January 1, 2130 00:00:00").getTime();
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            if (difference < 0) {
+                document.getElementById("countdown").innerHTML = "Kapsle je připravena k otevření!";
+                return;
+            }
+
+            const msPerDay = 1000 * 60 * 60 * 24;
+            const msPerHour = 1000 * 60 * 60;
+            const msPerMin = 1000 * 60;
+
+            const daysTotal = Math.floor(difference / msPerDay);
+            
+            // Přibližný výpočet let a zbylých dní
+            const years = Math.floor(daysTotal / 365.25);
+            const days = Math.floor(daysTotal % 365.25);
+            const hours = Math.floor((difference % msPerDay) / msPerHour);
+            const minutes = Math.floor((difference % msPerHour) / msPerMin);
+
+            document.getElementById("years").innerText = years;
+            document.getElementById("days").innerText = days;
+            document.getElementById("hours").innerText = hours;
+            document.getElementById("mins").innerText = minutes;
+        }
+
+        setInterval(updateCountdown, 60000);
+        updateCountdown();
+
+        // Kopírování e-mailu
+        function copyEmail() {
+            const email = document.getElementById("email-text").innerText;
+            navigator.clipboard.writeText(email).then(() => {
+                const toast = document.getElementById("toast");
+                toast.classList.add("show");
+                setTimeout(() => {
+                    toast.classList.remove("show");
+                }, 2500);
+            });
+        }
+    </script>
+</body>
+</html>
